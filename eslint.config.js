@@ -3,6 +3,9 @@ import prettier from 'eslint-plugin-prettier/recommended';
 import globals from 'globals';
 
 export default [
+  {
+    ignores: ['coverage/**', 'dist/**', 'node_modules/**']
+  },
   js.configs.recommended,
   prettier,
   {

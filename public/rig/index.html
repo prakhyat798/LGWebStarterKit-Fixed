@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liquid Galaxy — Unified Multi-Screen Rig Showcase</title>
+    <link rel="icon" href="data:," />
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+      :root {
+        --bg: #0b0d12;
+        --panel: #151923;
+        --border: #283044;
+        --text: #f3f6fc;
+        --muted: #93a1be;
+        --primary: #bb86fc;
+        --accent: #03dac6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: radial-gradient(circle at top, #171d2c 0%, var(--bg) 70%);
+        color: var(--text);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        overflow: hidden;
+      }
+
+      .app {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        width: 100vw;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 18px;
+        background: rgba(21, 25, 35, 0.94);
+        border-bottom: 1px solid var(--border);
+        flex-shrink: 0;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .badge {
+        background: rgba(3, 218, 198, 0.14);
+        color: var(--accent);
+        border: 1px solid rgba(3, 218, 198, 0.35);
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+      }
+
+      .sync-badge {
+        background: rgba(129, 199, 132, 0.14);
+        color: #81c784;
+        border: 1px solid rgba(129, 199, 132, 0.35);
+      }
+
+      .title {
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 0.4px;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        background: #1f2536;
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .btn:hover {
+        border-color: var(--accent);
+      }
+
+      .btn.active {
+        background: var(--accent);
+        color: #071314;
+        border-color: var(--accent);
+      }
+
+      .btn.primary {
+        background: var(--primary);
+        color: #110a1a;
+        border-color: var(--primary);
+      }
+
+      .btn.warn {
+        background: #ffb74d;
+        color: #1a1205;
+        border-color: #ffb74d;
+      }
+
+      .stage {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 18px;
+      }
+
+      .rig-wall {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0px;
+        height: 100%;
+        width: 100%;
+        transition: gap 0.2s ease;
+      }
+
+      .rig-wall.with-bezels {
+        gap: 10px;
+      }
+
+      /* Outline stays outside the exact 9:16 iframe box so no bottom black strip appears */
+      .screen-slot {
+        position: relative;
+        height: 100%;
+        aspect-ratio: 9 / 16;
+        flex: 0 0 auto;
+        background: #000;
+        outline: 1px solid #24304a;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        overflow: hidden;
+      }
+
+      .rig-wall.with-bezels .screen-slot {
+        outline: 2px solid #324061;
+        border-radius: 4px;
+      }
+
+      .screen-slot iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        background: #000;
+      }
+
+      .screen-tag {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        background: rgba(11, 13, 18, 0.8);
+        color: var(--muted);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 6px;
+        padding: 2px 7px;
+        font-size: 11px;
+        font-family: monospace;
+        pointer-events: none;
+      }
+
+      .controls-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 10px 18px;
+        background: rgba(21, 25, 35, 0.96);
+        border-top: 1px solid var(--border);
+        flex-shrink: 0;
+        flex-wrap: wrap;
+      }
+
+      .controls-bar.hidden {
+        display: none;
+      }
+
+      .ctrl {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .ctrl label {
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .ctrl input[type='range'] {
+        width: 105px;
+        accent-color: var(--accent);
+      }
+
+      .ctrl input[type='color'] {
+        width: 32px;
+        height: 24px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .ctrl input[type='checkbox'] {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--accent);
+      }
+
+      .clean-exit {
+        position: fixed;
+        top: 10px;
+        right: 12px;
+        z-index: 20;
+        display: none;
+        opacity: 0.8;
+      }
+
+      body.clean-mode .topbar,
+      body.clean-mode .controls-bar,
+      body.clean-mode .screen-tag {
+        display: none;
+      }
+
+      body.clean-mode .stage {
+        padding: 6px;
+      }
+
+      body.clean-mode .clean-exit {
+        display: inline-block;
+      }
+    </style>
+  </head>
+
+  <body>
+    <button id="exit-clean" class="btn clean-exit">Show Controls</button>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="title">Liquid Galaxy Web Rig Showcase</span>
+          <span id="rig-meta" class="badge">Loading...</span>
+          <span id="sync-meta" class="badge sync-badge">Frame-Locked Sync</span>
+        </div>
+        <div class="toolbar">
+          <button id="mode-3d" class="btn active">3D Mode</button>
+          <button id="mode-2d" class="btn">2D Mode</button>
+          <button id="toggle-bezels" class="btn active">Bezel Gap: ON</button>
+          <button id="toggle-controls" class="btn active">Controls</button>
+          <button id="toggle-clean" class="btn">Clean Showcase</button>
+          <a href="/controller" target="_blank" class="btn" style="text-decoration: none"
+            >Mobile Controller &nearr;</a
+          >
+        </div>
+      </header>
+
+      <main class="stage">
+        <div id="rig-wall" class="rig-wall with-bezels"></div>
+      </main>
+
+      <footer id="controls-bar" class="controls-bar">
+        <div class="ctrl">
+          <label for="speed">Speed</label>
+          <input type="range" id="speed" min="1" max="50" value="5" />
+          <span id="speed-val">5</span>
+        </div>
+        <div class="ctrl">
+          <label for="zoom">3D Zoom</label>
+          <input type="range" id="zoom" min="0.5" max="5.0" step="0.1" value="1.5" />
+          <span id="zoom-val">1.5</span>
+        </div>
+        <div class="ctrl">
+          <label for="color">Ball Color</label>
+          <input type="color" id="color" value="#00ff00" />
+        </div>
+        <div class="ctrl">
+          <label for="gravity">Gravity</label>
+          <input type="checkbox" id="gravity" />
+        </div>
+        <button id="add-ball" class="btn active">Add Ball +</button>
+        <button id="add-random" class="btn warn">Random +</button>
+        <button id="reset" class="btn primary">Reset</button>
+      </footer>
+    </div>
+
+    <script type="module">
+      import { CONFIG } from '../common/config.js';
+
+      // Single WebSocket connection shared across all embedded screens for zero-tear sync
+      const socket = io({ transports: ['websocket', 'polling'] });
+      const screens =
+        CONFIG.SCREENS || Math.max(1, Math.round(CONFIG.WORLD_WIDTH / CONFIG.SCREEN_WIDTH));
+
+      const rigMeta = document.getElementById('rig-meta');
+      const syncMeta = document.getElementById('sync-meta');
+      const rigWall = document.getElementById('rig-wall');
+      const mode3dBtn = document.getElementById('mode-3d');
+      const mode2dBtn = document.getElementById('mode-2d');
+      const bezelBtn = document.getElementById('toggle-bezels');
+      const controlsBtn = document.getElementById('toggle-controls');
+      const cleanBtn = document.getElementById('toggle-clean');
+      const exitCleanBtn = document.getElementById('exit-clean');
+      const controlsBar = document.getElementById('controls-bar');
+
+      const speedInput = document.getElementById('speed');
+      const speedVal = document.getElementById('speed-val');
+      const zoomInput = document.getElementById('zoom');
+      const zoomVal = document.getElementById('zoom-val');
+      const colorInput = document.getElementById('color');
+      const gravityInput = document.getElementById('gravity');
+      const addBallBtn = document.getElementById('add-ball');
+      const addRandomBtn = document.getElementById('add-random');
+      const resetBtn = document.getElementById('reset');
+
+      let currentMode =
+        new URLSearchParams(window.location.search).get('mode') === '2d' ? '2d' : '3d';
+      let bezelGapOn = true;
+      let latestState = null;
+      let lastTick = -1;
+      /** @type {HTMLIFrameElement[]} */
+      let screenFrames = [];
+
+      const BEZEL_VIRTUAL_PX = 24;
+      rigMeta.textContent = `${screens} Screens · ${CONFIG.WORLD_WIDTH}×${CONFIG.WORLD_HEIGHT}`;
+
+      function fitWall() {
+        const stage = document.querySelector('.stage');
+        const gap = bezelGapOn ? 10 : 0;
+        const availW = stage.clientWidth - 36 - gap * (screens - 1);
+        const availH = stage.clientHeight - 28;
+        const maxPanelHFromWidth = (availW / screens) * (16 / 9);
+        const panelH = Math.max(140, Math.floor(Math.min(availH, maxPanelHFromWidth)));
+        rigWall.querySelectorAll('.screen-slot').forEach((slot) => {
+          /** @type {HTMLElement} */ (slot).style.height = `${panelH}px`;
+        });
+      }
+
+      function pushStateToAllScreens(state) {
+        if (!state) return;
+        for (const frame of screenFrames) {
+          const renderFn = /** @type {any} */ (frame.contentWindow)?.__LG_RENDER_FRAME__;
+          if (typeof renderFn === 'function') {
+            renderFn(state);
+          }
+        }
+      }
+
+      function renderScreens(mode) {
+        currentMode = mode;
+        mode3dBtn.classList.toggle('active', mode === '3d');
+        mode2dBtn.classList.toggle('active', mode === '2d');
+        rigWall.innerHTML = '';
+        screenFrames = [];
+
+        const bezelParam = bezelGapOn ? BEZEL_VIRTUAL_PX : 0;
+        const centerScreen = Math.ceil(screens / 2);
+
+        for (let i = 1; i <= screens; i++) {
+          const slot = document.createElement('div');
+          slot.className = 'screen-slot';
+
+          const frame = document.createElement('iframe');
+          frame.src = `/${mode}?screen=${i}&bezel=${bezelParam}&embedded=1`;
+          frame.title = `Screen ${i} (${mode.toUpperCase()})`;
+          frame.addEventListener('load', () => {
+            if (latestState) {
+              const renderFn = /** @type {any} */ (frame.contentWindow)?.__LG_RENDER_FRAME__;
+              if (typeof renderFn === 'function') renderFn(latestState);
+            }
+          });
+
+          const tag = document.createElement('span');
+          tag.className = 'screen-tag';
+          tag.textContent = i === centerScreen ? `Screen ${i} (Center)` : `Screen ${i}`;
+
+          slot.appendChild(frame);
+          slot.appendChild(tag);
+          rigWall.appendChild(slot);
+          screenFrames.push(frame);
+        }
+        fitWall();
+      }
+
+      // Single parent animation loop drives all N screens synchronously on the same frame
+      function frameLockLoop() {
+        requestAnimationFrame(frameLockLoop);
+        if (latestState) {
+          pushStateToAllScreens(latestState);
+        }
+      }
+      frameLockLoop();
+
+      window.addEventListener('resize', fitWall);
+
+      mode3dBtn.addEventListener('click', () => renderScreens('3d'));
+      mode2dBtn.addEventListener('click', () => renderScreens('2d'));
+
+      bezelBtn.addEventListener('click', () => {
+        bezelGapOn = !bezelGapOn;
+        rigWall.classList.toggle('with-bezels', bezelGapOn);
+        bezelBtn.classList.toggle('active', bezelGapOn);
+        bezelBtn.textContent = `Bezel Gap: ${bezelGapOn ? 'ON' : 'OFF'}`;
+        renderScreens(currentMode);
+      });
+
+      controlsBtn.addEventListener('click', () => {
+        const hidden = controlsBar.classList.toggle('hidden');
+        controlsBtn.classList.toggle('active', !hidden);
+        fitWall();
+      });
+
+      cleanBtn.addEventListener('click', () => {
+        document.body.classList.add('clean-mode');
+        fitWall();
+      });
+
+      exitCleanBtn.addEventListener('click', () => {
+        document.body.classList.remove('clean-mode');
+        fitWall();
+      });
+
+      // Live Socket.IO controls
+      speedInput.addEventListener('input', (e) => {
+        const v = parseInt(e.target.value, 10);
+        speedVal.textContent = String(v);
+        socket.emit('update-settings', { speed: v });
+      });
+
+      zoomInput.addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        zoomVal.textContent = v.toFixed(1);
+        socket.emit('update-settings', { cameraZoom: v });
+      });
+
+      colorInput.addEventListener('input', (e) => {
+        socket.emit('update-settings', { color: e.target.value });
+      });
+
+      gravityInput.addEventListener('change', (e) => {
+        socket.emit('update-settings', { gravity: e.target.checked });
+      });
+
+      addBallBtn.addEventListener('click', () => socket.emit('spawn-ball', { random: false }));
+      addRandomBtn.addEventListener('click', () => socket.emit('spawn-ball', { random: true }));
+      resetBtn.addEventListener('click', () => socket.emit('reset-ball'));
+
+      function syncControls(settings) {
+        if (!settings) return;
+        if (settings.speed !== undefined) {
+          speedInput.value = settings.speed;
+          speedVal.textContent = String(settings.speed);
+        }
+        if (settings.cameraZoom !== undefined) {
+          zoomInput.value = settings.cameraZoom;
+          zoomVal.textContent = Number(settings.cameraZoom).toFixed(1);
+        }
+        if (settings.color) colorInput.value = settings.color;
+        if (settings.gravity !== undefined) gravityInput.checked = settings.gravity;
+      }
+
+      socket.on('settings-changed', syncControls);
+      socket.on('state-update', (state) => {
+        if (!state) return;
+        if (typeof state.tick === 'number' && state.tick < lastTick) return;
+        if (typeof state.tick === 'number') {
+          lastTick = state.tick;
+          if (state.tick % 15 === 0) {
+            syncMeta.textContent = `Frame-Locked · Tick #${state.tick}`;
+          }
+        }
+        latestState = state;
+        syncControls(state.settings);
+      });
+
+      renderScreens(currentMode);
+    </script>
+  </body>
+</html>

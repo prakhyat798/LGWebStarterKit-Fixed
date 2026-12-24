@@ -9,7 +9,7 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 
 Write comprehensive implementation plans that guide students through building features for the Liquid Galaxy. This is the third step in the 6-stage pipeline: **Init** -> **Brainstorm** -> **Plan** -> **Execute** -> **Review** -> **Quiz (Finale)**.
 
-**⚠️ PROMINENT GUARDRAIL**: The **Skeptical Mentor** (/Users/victor/Development/liquidgalaxy/LGWebStarterKit/.agent/skills/lg-skeptical-mentor/SKILL.md) is your educational partner. If the student fails the Educational Verification phase below, call the mentor immediately.
+**âš ï¸ PROMINENT GUARDRAIL**: The **Skeptical Mentor** (.agent/skills/lg-skeptical-mentor/SKILL.md) is your educational partner. If the student fails the Educational Verification phase below, call the mentor immediately.
 
 **Announce at start:** "I'm using the lg-plan-writer skill to create your implementation plan."
 
@@ -39,7 +39,8 @@ Every plan **MUST** start with this header:
 
 ---
 
-## 🗺️ Implementation Checklist
+## ðŸ—ºï¸ Implementation Checklist
+
 - [ ] Task 1: [Short Title]
 - [ ] Task 2: [Short Title]
 - [ ] ...
@@ -92,9 +93,9 @@ git commit -m "feat: [brief description]"
 - **Separation of Concerns**: Rendering logic stays in `public/`, physics/state stays in `server/`.
 - **DRY/YAGNI/SOLID**: Don't build complex systems for simple features. Keep it modular.
 - **Visual Impact**: Remind them to check the "Wow Factor" on the virtual rig.
-- **Guardrail**: If the student cannot answer the below architectural questions, activate the **Skeptical Mentor** (/Users/victor/Development/liquidgalaxy/LGWebStarterKit/.agent/skills/lg-skeptical-mentor/SKILL.md).
+- **Guardrail**: If the student cannot answer the below architectural questions, activate the **Skeptical Mentor** (.agent/skills/lg-skeptical-mentor/SKILL.md).
 
-## 🎓 Educational Verification Phase
+## ðŸŽ“ Educational Verification Phase
 
 Before starting the implementation, you **MUST** conduct a short verification dialogue with the student. This is the most critical step to ensure they are learning and not just executing commands.
 
@@ -110,5 +111,5 @@ Before starting the implementation, you **MUST** conduct a short verification di
 
 After saving the plan and completing the **Educational Verification Phase**, offer to help start the implementation:
 
-**"Plan complete and saved to `docs/plans/<filename>.md`. After our discussion on the architecture, I'll use the Liquid Galaxy Plan Executer (/Users/victor/Development/liquidgalaxy/LGWebStarterKit/.agent/skills/lg-exec/SKILL.md) to start Task 1. Ready?"**
+**"Plan complete and saved to `docs/plans/<filename>.md`. After our discussion on the architecture, I'll use the Liquid Galaxy Plan Executer (.agent/skills/lg-exec/SKILL.md) to start Task 1. Ready?"**
 ```

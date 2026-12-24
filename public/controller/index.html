@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LG Controller</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="../css/styles.css" />
     <script src="/socket.io/socket.io.js"></script>
   </head>
@@ -13,17 +14,17 @@
       <h1>Liquid Controller</h1>
 
       <div class="control-group">
-        <label for="speed">Bounciness (Speed)</label>
+        <label for="speed">Bounciness (Speed): <span id="speed-val">5</span></label>
         <input type="range" id="speed" min="1" max="50" value="5" />
       </div>
 
       <div class="control-group">
-        <label for="color">Shape Color</label>
+        <label for="color">Ball Color</label>
         <input type="color" id="color" value="#00ff00" />
       </div>
 
       <div class="control-group">
-        <label for="zoom">3D Camera Zoom</label>
+        <label for="zoom">3D Camera Zoom: <span id="zoom-val">2.5</span></label>
         <input type="range" id="zoom" min="0.5" max="5.0" step="0.1" value="2.5" />
       </div>
 
@@ -35,28 +36,40 @@
       <button id="add-ball" style="background: var(--accent-color); margin-bottom: 10px">
         Add Ball +
       </button>
+      <button id="add-random" style="background: #ffb74d; margin-bottom: 10px">
+        Add Random Color Ball +
+      </button>
       <button id="reset">Reset Simulation</button>
+      <p style="margin-top: 14px">
+        <a href="/rig" style="color: var(--accent-color); font-weight: 600"
+          >Open Unified Rig Showcase &rarr;</a
+        >
+      </p>
     </div>
 
     <script type="module">
-      import { CONFIG } from '../common/config.js';
-
-      const socket = io();
+      const socket = io({ transports: ['websocket', 'polling'] });
 
       const speedInput = document.getElementById('speed');
+      const speedVal = document.getElementById('speed-val');
       const colorInput = document.getElementById('color');
       const gravityInput = document.getElementById('gravity');
       const zoomInput = document.getElementById('zoom');
+      const zoomVal = document.getElementById('zoom-val');
       const resetButton = document.getElementById('reset');
       const addBallButton = document.getElementById('add-ball');
+      const addRandomButton = document.getElementById('add-random');
 
-      // Throttle updates provided by slider
       speedInput.addEventListener('input', (e) => {
-        socket.emit('update-settings', { speed: parseInt(e.target.value) });
+        const speed = parseInt(e.target.value, 10);
+        speedVal.textContent = String(speed);
+        socket.emit('update-settings', { speed });
       });
 
       zoomInput.addEventListener('input', (e) => {
-        socket.emit('update-settings', { cameraZoom: parseFloat(e.target.value) });
+        const cameraZoom = parseFloat(e.target.value);
+        zoomVal.textContent = cameraZoom.toFixed(1);
+        socket.emit('update-settings', { cameraZoom });
       });
 
       colorInput.addEventListener('input', (e) => {
@@ -68,20 +81,34 @@
       });
 
       addBallButton.addEventListener('click', () => {
-        socket.emit('spawn-ball');
+        socket.emit('spawn-ball', { random: false });
+      });
+
+      addRandomButton.addEventListener('click', () => {
+        socket.emit('spawn-ball', { random: true });
       });
 
       resetButton.addEventListener('click', () => {
         socket.emit('reset-ball');
       });
 
-      // Listen for external updates (if multiple controllers)
-      socket.on('settings-changed', (settings) => {
-        if (settings.speed) speedInput.value = settings.speed;
+      function applySettingsUI(settings) {
+        if (!settings) return;
+        if (settings.speed !== undefined) {
+          speedInput.value = settings.speed;
+          speedVal.textContent = String(settings.speed);
+        }
         if (settings.color) colorInput.value = settings.color;
-        if (settings.cameraZoom) zoomInput.value = settings.cameraZoom;
+        if (settings.cameraZoom !== undefined) {
+          zoomInput.value = settings.cameraZoom;
+          zoomVal.textContent = Number(settings.cameraZoom).toFixed(1);
+        }
         if (settings.gravity !== undefined) gravityInput.checked = settings.gravity;
-      });
+      }
+
+      // Sync late-join / reloaded controllers immediately as well as on live updates
+      socket.on('settings-changed', applySettingsUI);
+      socket.once('state-update', (state) => applySettingsUI(state.settings));
     </script>
   </body>
 </html>

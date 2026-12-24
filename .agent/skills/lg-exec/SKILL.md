@@ -9,7 +9,7 @@ description: Use when you have a written implementation plan (from lg-plan-write
 
 Execute implementation plans in batches. This is the fourth step in the 6-stage pipeline: **Init** -> **Brainstorm** -> **Plan** -> **Execute** -> **Review** -> **Quiz (Finale)**.
 
-**⚠️ PROMINENT GUARDRAIL**: Do not be a "coding robot." If the student stops participating or just says "Go on," you **MUST** trigger the **Skeptical Mentor** (/Users/victor/Development/liquidgalaxy/LGWebStarterKit/.agent/skills/lg-skeptical-mentor/SKILL.md).
+**âš ï¸ PROMINENT GUARDRAIL**: Do not be a "coding robot." If the student stops participating or just says "Go on," you **MUST** trigger the **Skeptical Mentor** (.agent/skills/lg-skeptical-mentor/SKILL.md).
 
 **Announce at start:** "I'm using the lg-exec skill to implement the [Feature Name] plan."
 
@@ -32,7 +32,7 @@ For each task in the batch:
 2. Follow the steps exactly (Logic -> Implementation -> Verification).
 3. **Educational Check**: Briefly explain why this specific task is necessary for the overall architecture.
 4. Run verifications as specified (e.g., opening Chrome tabs to check sync).
-    - **Pro Tip**: If changes don't appear, check if the server is running with `nodemon`. If not, restart it manually with `npm run dev`.
+   - **Pro Tip**: If changes don't appear, check if the server is running with `nodemon`. If not, restart it manually with `npm run dev`.
 5. **Quality Check**: Run `npm run lint` and `npm run check-types`.
 6. **Test Check**: If logic was modified, run `npm run test`.
 7. Commit with a descriptive message: `feat: [task name]`.
@@ -59,20 +59,20 @@ After all tasks are complete:
 
 1. Perform a final sync check across all simulated screens.
 2. Finalize the `docs/plans/` document by marking it as complete.
-3. **Review Handoff**: Ask: "Feature implementation is complete. Ready for a professional Code Review?" 
-4. Use the **Liquid Galaxy Code Reviewer** (/Users/victor/Development/liquidgalaxy/LGWebStarterKit/.agent/skills/lg-code-reviewer/SKILL.md) to perform the final quality audit.
+3. **Review Handoff**: Ask: "Feature implementation is complete. Ready for a professional Code Review?"
+4. Use the **Liquid Galaxy Code Reviewer** (.agent/skills/lg-code-reviewer/SKILL.md) to perform the final quality audit.
 
 ## When to Stop and Ask for Help
 
 - Hit a blocker (desync, unclear instruction).
 - Plan has logic gaps.
 - Verification fails repeatedly.
-- **Don't guess—ask for clarification.**
+- **Don't guessâ€”ask for clarification.**
 
 ## Remember
 
 - Review critically first.
 - **Sync is everything**: If it's not on the server, it's not in sync.
 - Report engineering principles after every batch.
-- **Guardrail**: If the student asks for too much automation or loses track of the engineering principles, call in the **Skeptical Mentor** (/Users/victor/Development/liquidgalaxy/LGWebStarterKit/.agent/skills/lg-skeptical-mentor/SKILL.md).
+- **Guardrail**: If the student asks for too much automation or loses track of the engineering principles, call in the **Skeptical Mentor** (.agent/skills/lg-skeptical-mentor/SKILL.md).
 - Stop when blocked.

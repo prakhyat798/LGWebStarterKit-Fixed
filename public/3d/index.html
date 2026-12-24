@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <title>LG 3D Visualizer</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="../css/styles.css" />
     <style>
       body {
@@ -16,11 +17,11 @@
       }
     </style>
     <script src="/socket.io/socket.io.js"></script>
-    <!-- Import Map for Three.js -->
+    <!-- Local Three.js import map so 3D mode works 100% offline on LG rigs -->
     <script type="importmap">
       {
         "imports": {
-          "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+          "three": "/vendor/three/three.module.min.js"
         }
       }
     </script>

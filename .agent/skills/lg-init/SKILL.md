@@ -7,21 +7,25 @@ description: Helps students bootstrap a new Liquid Galaxy project by forking the
 
 Use this skill when a student wants to start a new project based on the `LGWebStarterKit`. This is the first step in the 6-stage pipeline: **Init** -> **Brainstorm** -> **Plan** -> **Execute** -> **Review** -> **Quiz (Finale)**.
 
-**⚠️ PROMINENT GUARDRAIL**: The **Skeptical Mentor** (/Users/victor/Development/liquidgalaxy/LGWebStarterKit/.agent/skills/lg-skeptical-mentor/SKILL.md) is active at all times. If you rush, skip explanations, or fail to demonstrate understanding, the mentor **WILL** intervene.
+**âš ï¸ PROMINENT GUARDRAIL**: The **Skeptical Mentor** (.agent/skills/lg-skeptical-mentor/SKILL.md) is active at all times. If you rush, skip explanations, or fail to demonstrate understanding, the mentor **WILL** intervene.
 
-## ⛓️ Phase 0: Repository & Version Control Setup
+## â›“ï¸ Phase 0: Repository & Version Control Setup
+
 Before initializing, ensure the student has a proper foundation:
+
 1.  **Check for Git**: Ensure the directory is a Git repository (`git status`).
 2.  **Verify Origin**: Check if they have forked or just cloned.
-3.  **Action**: 
+3.  **Action**:
     - If they haven't initialized git: `git init`.
     - If they are working directly on the starter kit: Recommend they create a new repository or fork to track their specific project.
     - Ask: "Is this a new project repository or a fork of the starter kit?"
 
-## 🏁 Phase 1: Interactive Requirement Gathering
+## ðŸ Phase 1: Interactive Requirement Gathering
+
 Before writing a single line of code, you **MUST** ask the student for:
+
 1.  **Project Identity**: Name and a brief description (e.g., "LG-Mars-Explorer").
-2.  **Display Configuration**: 
+2.  **Display Configuration**:
     - **Screen Count**: (Common are 3, 5, or 7).
     - **Physical Layout**: Confirm portrait (1080x1920) lg default.
     - **Note**: Liquid Galaxy rigs use **identical screens**. We do not support heterogeneous screen sizes in this starter kit.
@@ -30,28 +34,28 @@ Before writing a single line of code, you **MUST** ask the student for:
     - `Three.js 3D`: For immersive 3D environments.
 4.  **Confirm Tooling**: Remind them that the project includes **ESLint, Prettier, TypeScript (checkJs), and Vitest** for professional quality.
 
-## 🏗 Phase 2: Structural Scaffolding
+## ðŸ— Phase 2: Structural Scaffolding
 
 Follow this standard Liquid Galaxy architecture. Delete unused directories to keep the student focused.
 
 ```text
 /
-├── .agent/              # Agent skills and workflows
-├── docs/
-│   └── plans/           # Implementation plans and design docs
-├── public/
-│   ├── common/          # Shared logic (socket.io, config, viewport)
-│   ├── controller/      # The mobile/tablet remote UI
-│   ├── 2d/              # Canvas renderer (delete if 3D-only)
-│   └── 3d/              # Three.js renderer (delete if 2D-only)
-├── server/
-│   ├── index.js         # Authoritative Server (Physics/State)
-│   └── state.json       # (Optional) Persistent state
-├── package.json         # Dependencies and LG run scripts
-└── README.md            # Project-specific documentation
+â”œâ”€â”€ .agent/              # Agent skills and workflows
+â”œâ”€â”€ docs/
+â”‚   â””â”€â”€ plans/           # Implementation plans and design docs
+â”œâ”€â”€ public/
+â”‚   â”œâ”€â”€ common/          # Shared logic (socket.io, config, viewport)
+â”‚   â”œâ”€â”€ controller/      # The mobile/tablet remote UI
+â”‚   â”œâ”€â”€ 2d/              # Canvas renderer (delete if 3D-only)
+â”‚   â””â”€â”€ 3d/              # Three.js renderer (delete if 2D-only)
+â”œâ”€â”€ server/
+â”‚   â”œâ”€â”€ index.js         # Authoritative Server (Physics/State)
+â”‚   â””â”€â”€ state.json       # (Optional) Persistent state
+â”œâ”€â”€ package.json         # Dependencies and LG run scripts
+â””â”€â”€ README.md            # Project-specific documentation
 ```
 
-### 🛠 Action: Dependency & Directory Check
+### ðŸ›  Action: Dependency & Directory Check
 
 You must ensure the following are ready:
 
@@ -60,7 +64,7 @@ You must ensure the following are ready:
 3.  **Pull Packages**: Run `npm install` to ensure `express`, `socket.io`, and (if 3D) `three` are present.
 4.  **Nodemon**: Ensure `nodemon` is in devDependencies for a smooth dev loop.
 
-## ⚙ Phase 3: Configuration & Environment
+## âš™ Phase 3: Configuration & Environment
 
 Update the following files based on the gathering phase:
 
@@ -85,7 +89,7 @@ Ensure the server defaults to the student's screen count via env vars or hardcod
 const SCREENS = parseInt(process.env.SCREENS) || 3;
 ```
 
-## 🎓 Phase 4: Best Practices & Reminders
+## ðŸŽ“ Phase 4: Best Practices & Reminders
 
 Once initialized, explain these 3 Golden Rules to the student:
 
@@ -93,7 +97,7 @@ Once initialized, explain these 3 Golden Rules to the student:
 2.  **Bezel-Aware Design**: "Never put text or critical buttons at the very edge of the screen. Screen frames (bezels) will eat your pixels."
 3.  **The Simulator Tab**: "You don't need a real LG to develop. Open 3 tabs with `?screen=1`, `?screen=2`, etc. if you see the object move seamlessly across tabs, you've succeeded."
 
-## 🚀 Execution Script for Agent
+## ðŸš€ Execution Script for Agent
 
 1.  Ask the questions.
 2.  Plan the file deletions/creations.
@@ -102,4 +106,4 @@ Once initialized, explain these 3 Golden Rules to the student:
 5.  Generate a "Hello World" specific to their choice (2D/3D).
 6.  Explain the local testing workflow.
 7.  **Project Documentation**: Create `docs/project-overview.md` summarizing the rig configuration, visual engine, and project identity.
-8.  **Skill Chain**: Once initialized, ask: "Ready to brainstorm your first feature?" and use the **Liquid Galaxy Brainstormer** (/Users/victor/Development/liquidgalaxy/LGWebStarterKit/.agent/skills/lg-brainstormer/SKILL.md) to explore ideas and architecture.
+8.  **Skill Chain**: Once initialized, ask: "Ready to brainstorm your first feature?" and use the **Liquid Galaxy Brainstormer** (.agent/skills/lg-brainstormer/SKILL.md) to explore ideas and architecture.

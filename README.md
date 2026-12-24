@@ -1,4 +1,6 @@
-# Liquid Galaxy Web Starter Kit
+# Liquid Galaxy Web Starter Kit (Sync-Hardened Fork)
+
+> **Fork Note:** Based on [`VSBDev/LGWebStarterKit`](https://github.com/VSBDev/LGWebStarterKit) by Victor Sanchez Belmar. Includes a unified single-screen **`/rig` showcase**, **frame-locked multi-screen sync**, **controller reload sync**, **live color picker fix**, **3D multi-screen aspect & bezel fixes**, and **offline local Three.js**. See **[FIXES.md](./FIXES.md)** for full details.
 
 A professional, "Google Developer Expert" level starter kit for building high-performance Liquid Galaxy applications using standard Web Technologies.
 
@@ -39,17 +41,36 @@ npm start
 
 ### Custom Rig Size
 
-You can configure the number of screens using the `SCREENS` environment variable. The system will automatically recalculate the world logic and client configurations.
+You can configure the number of screens using `SCREENS`, server port using `PORT` (`8111` for physical Liquid Galaxy rigs), and bezel compensation using `BEZEL_PX`:
 
 ```bash
-# Example: 5-Screen Rig
+# Linux / macOS: 5-Screen Rig
 SCREENS=5 npm start
+
+# Physical LG Rig Firewall Port (Ubuntu)
+PORT=8111 SCREENS=5 npm start
 ```
+
+```powershell
+# Windows PowerShell: 5-Screen Rig
+$env:SCREENS="5"; npm start
+```
+
+See [`.env.example`](./.env.example) for all supported runtime variables.
+
+### Documentation & Engineering Artifacts
+
+- **[FIXES.md](./FIXES.md)** — Detailed breakdown of all multi-screen sync, 3D aspect, controller, and offline fixes over upstream.
+- **[docs/architecture-map.md](./docs/architecture-map.md)** — Server-Authoritative data flow, physical rig layout, and `setViewOffset` bezel math.
+- **[docs/mentor-qa-prep.md](./docs/mentor-qa-prep.md)** — 3-minute live demo script and technical Q&A guide.
+- **[docs/reviews/2026-12-24-sync-hardening-review.md](./docs/reviews/2026-12-24-sync-hardening-review.md)** — Full OSS audit report (`lint`, `check-types`, `test`, `coverage`).
+- **[docs/tech-debt.md](./docs/tech-debt.md)** — Logged trade-offs and GSoC 2027 evolution roadmap.
 
 ### Accessing the Views
 
-Once the server is running (default port `3000`), open your browser:
+Once the server is running (default port `3000`; set `PORT=8111` for physical LG rig firewalls), open your browser:
 
+- **Unified Multi-Screen Showcase (All 3/5/7 Screens on One Screen)**: [http://localhost:3000/rig](http://localhost:3000/rig)
 - **Controller**: [http://localhost:3000/controller](http://localhost:3000/controller)
 - **2D Visualizer**:
   - Screen 1: [http://localhost:3000/2d?screen=1](http://localhost:3000/2d?screen=1)
@@ -110,7 +131,9 @@ This repository is "Agent-Hardened" with a built-in 6-stage mentoring system des
 - **No Magic Numbers**: All dimensions are derived from the `CONFIG` object, making the system adaptable to different screen resolutions.
 
 ### 🛠️ Professional Quality Tools
+
 This starter kit comes pre-configured with the same tools used by professional engineering teams at Google and top tech companies:
+
 - **ESLint**: Enforces code quality and catches potential bugs (`npm run lint`).
 - **Prettier**: Ensures consistent code formatting (`npm run format`).
 - **JSDoc & TypeScript**: Provides type safety in `.js` files without a compile step (`npm run check-types`).

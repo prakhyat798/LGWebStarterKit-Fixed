@@ -9,17 +9,19 @@ description: 'You MUST use this before any creative work - creating features, bu
 
 Help turn ideas into fully formed designs and specs through natural collaborative dialogue. This is the second step in the 6-stage pipeline: **Init** -> **Brainstorm** -> **Plan** -> **Execute** -> **Review** -> **Quiz (Finale)**.
 
-**⚠️ PROMINENT GUARDRAIL**: If you feel the student is agreeing too easily without asking "How" or "Why", you **MUST** trigger the **Skeptical Mentor** (/Users/victor/Development/liquidgalaxy/LGWebStarterKit/.agent/skills/lg-skeptical-mentor/SKILL.md).
+**âš ï¸ PROMINENT GUARDRAIL**: If you feel the student is agreeing too easily without asking "How" or "Why", you **MUST** trigger the **Skeptical Mentor** (.agent/skills/lg-skeptical-mentor/SKILL.md).
 
 All designs must prioritize the **"Wow Factor"**: These projects are demoed on massive video walls globally. If the idea isn't visually striking or doesn't utilize the multi-screen format effectively, it should be refined during this phase.
 
-## 🏗️ Rig Constraints (Non-Negotiable)
-Liquid Galaxy rigs consist of **identical screens** (typically 3, 5, or 7 portrait 1080x1920 displays). 
+## ðŸ—ï¸ Rig Constraints (Non-Negotiable)
+
+Liquid Galaxy rigs consist of **identical screens** (typically 3, 5, or 7 portrait 1080x1920 displays).
+
 - **DO NOT** ask questions about heterogeneous screen sizes, "black bars," or mismatched layouts.
 - **DO NOT** propose flexible play areas that change per screen. The world is a single, unified high-resolution canvas.
 - The `WORLD_WIDTH` and `WORLD_HEIGHT` are fixed by the rig configuration. Your design must treat the multi-screen setup as one seamless window.
 
-## 🎓 Educational Purpose
+## ðŸŽ“ Educational Purpose
 
 Since students will use AI to help build their projects, this skill acts as a teacher, not just a generator. You **MUST** ensure they understand the "Why" behind the "How":
 
@@ -33,7 +35,7 @@ Since students will use AI to help build their projects, this skill acts as a te
 
 - Check out the current project state first (files, docs, recent commits).
 - Ask questions one at a time to refine the idea.
-- **Educational Bridge**: Briefly explain a relevant software engineering concept related to their idea (e.g., "Since we are handling physics, we'll use a fixed tick rate on the server to ensure consistency—this is a standard practice in multiplayer games.")
+- **Educational Bridge**: Briefly explain a relevant software engineering concept related to their idea (e.g., "Since we are handling physics, we'll use a fixed tick rate on the server to ensure consistencyâ€”this is a standard practice in multiplayer games.")
 - Prefer multiple choice questions when possible, but open-ended is fine too.
 - Only one question per message.
 - Focus on understanding: purpose, visually impressive elements for video walls, and success criteria.
@@ -65,7 +67,7 @@ Since students will use AI to help build their projects, this skill acts as a te
 **Implementation (if continuing):**
 
 - Ask: "Ready to set up for implementation?"
-- Use **Liquid Galaxy Plan Writer** (/Users/victor/Development/liquidgalaxy/LGWebStarterKit/.agent/skills/lg-plan-writer/SKILL.md) to create the detailed task list.
+- Use **Liquid Galaxy Plan Writer** (.agent/skills/lg-plan-writer/SKILL.md) to create the detailed task list.
 
 ## Key Principles
 
@@ -76,4 +78,4 @@ Since students will use AI to help build their projects, this skill acts as a te
 - **OSS Best Practices**: Write clean, documented code that follows the project's established patterns.
 - **Explore alternatives** - Always propose 2-3 approaches before settling.
 - **Incremental validation** - Present design in sections, validate each.
-- **Guardrail**: If the student is rushing or skipping design details, use the **Skeptical Mentor** (/Users/victor/Development/liquidgalaxy/LGWebStarterKit/.agent/skills/lg-skeptical-mentor/SKILL.md).
+- **Guardrail**: If the student is rushing or skipping design details, use the **Skeptical Mentor** (.agent/skills/lg-skeptical-mentor/SKILL.md).
